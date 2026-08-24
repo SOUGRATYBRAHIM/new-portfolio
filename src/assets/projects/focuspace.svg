@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#160b2e"/>
+      <stop offset="1" stop-color="#241046"/>
+    </linearGradient>
+    <radialGradient id="b1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ec4899" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <g filter="url(#soft)"><ellipse cx="496.3034274056554" cy="683.4237091359681" rx="600" ry="600" fill="url(#b1)"/><ellipse cx="1079.2635438032448" cy="1198.983966931701" rx="660" ry="660" fill="url(#b2)"/></g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"><circle cx="731.5374398510903" cy="478.9176381309517" r="108"/><circle cx="731.5374398510903" cy="478.9176381309517" r="216"/><circle cx="731.5374398510903" cy="478.9176381309517" r="324"/><circle cx="731.5374398510903" cy="478.9176381309517" r="432"/><circle cx="731.5374398510903" cy="478.9176381309517" r="540"/></g>
+  <rect width="1200" height="1500" filter="url(#grain)" opacity="0.08"/>
+  <rect x="26" y="26" width="1148" height="1448" fill="none" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="60" y="150" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="150" font-weight="700" fill="#ffffff" fill-opacity="0.9" letter-spacing="-4">04</text>
+  <text x="60" y="1350" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="92" font-weight="700" fill="#ffffff" letter-spacing="-3">FOCUSPACE</text>
+  <text x="62" y="1404" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="26" font-weight="500" fill="#ffffff" fill-opacity="0.75" letter-spacing="4">MOBILE · PRODUCTIVITY</text>
+  <text x="62" y="1440" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="26" font-weight="500" fill="#ffffff" fill-opacity="0.55" letter-spacing="4">2023 — CASE STUDY</text>
+</svg>

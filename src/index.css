@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS — two intentionally different themes.
+   Colors are stored as "R G B" channels so Tailwind can apply
+   opacity modifiers (e.g. text-ink/60). The <html data-theme>
+   attribute is set before paint by the inline script in index.html.
+   ============================================================ */
+:root {
+  /* Shared */
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+  /* DARK — cinematic, deep, energetic (default) */
+  --bg: 9 9 11;
+  --bg-2: 16 16 20;
+  --surface: 24 24 29;
+  --ink: 240 239 233;
+  --ink-2: 150 150 160;
+  --line: 39 39 46;
+  --accent: 205 250 80; /* acid lime */
+  --accent-ink: 9 9 11; /* text on accent fills */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --shadow-soft: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+[data-theme='dark'] {
+  --bg: 9 9 11;
+  --bg-2: 16 16 20;
+  --surface: 24 24 29;
+  --ink: 240 239 233;
+  --ink-2: 150 150 160;
+  --line: 39 39 46;
+  --accent: 205 250 80;
+  --accent-ink: 9 9 11;
+  --font-display: 'Syne', system-ui, sans-serif;
+  --shadow-soft: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  /* LIGHT — editorial, warm paper, elegant */
+  --bg: 244 241 234; /* warm paper */
+  --bg-2: 236 232 223;
+  --surface: 253 251 247;
+  --ink: 17 17 19; /* near-black ink */
+  --ink-2: 90 88 84;
+  --line: 214 208 197;
+  --accent: 226 74 42; /* vermilion */
+  --accent-ink: 253 251 247;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --shadow-soft: 0 30px 60px -28px rgba(60, 50, 40, 0.28);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--line));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Lenis drives scroll; keep native smooth off to avoid conflicts */
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: rgb(var(--bg));
+    color: rgb(var(--ink));
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    transition:
+      background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: rgb(var(--accent-ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: rgb(var(--ink));
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  /* The editorial (light) theme uses Instrument Serif, which ships a single
+     weight — render display type at its natural weight to avoid faux-bold,
+     and lean into a touch of elegance. */
+  [data-theme='light'] h1,
+  [data-theme='light'] h2,
+  [data-theme='light'] h3,
+  [data-theme='light'] h4,
+  [data-theme='light'] .display {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Custom, subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 999px;
+    border: 3px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--ink-2));
+  }
+}
+
+@layer components {
+  /* Skip-to-content link — hidden until keyboard-focused */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-180%);
+    background: rgb(var(--accent));
+    color: rgb(var(--accent-ink));
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: none;
+  }
+
+  /* Page frame */
+  .frame {
+    width: 100%;
+    max-width: var(--max, 1600px);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  /* Fluid display type used across hero / section headers */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  /* Eyebrow / mono label */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgb(var(--ink-2));
+  }
+
+  /* Grain overlay used on posters / hero for texture */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Hide native cursor only when the JS custom cursor is active (fine pointers) */
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — collapse CSS animation/transition.
+   JS (Motion/GSAP) animations are additionally gated in code.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
